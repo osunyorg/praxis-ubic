@@ -281,31 +281,52 @@ header#document-header .dropdown-menu
             white-space: normal !important
             width: auto !important
 
-// Footer: top line
+// Footer: address and social first, then legals, large logo last
+// Visual reorder only: the HTML order stays logo, address, social, legals
 
 footer#document-footer
-    padding-top: 0
-    &::before
-        border-top: var(--border-width) solid var(--color-border)
-        content: ""
-        display: block
-        margin: 0 auto $spacing-5
-        max-width: calc(100% - var(--grid-gutter) * 2)
-        width: calc(var(--grid-width) - var(--grid-gutter) * 2)
+    column-gap: var(--grid-gutter)
+    display: grid
+    grid-template-areas: "site" "social" "legals" "logo"
+    grid-template-columns: minmax(0, 1fr)
+    padding: var(--block-space-y) grid-external-space()
+    row-gap: $heading-margin-bottom
+    @include media-breakpoint-up(desktop)
+        grid-template-areas: "site social" "legals legals" "logo logo"
+        grid-template-columns: minmax(0, 1fr) auto
+        row-gap: $heading-margin-bottom-desktop
+    .container
+        display: contents
+        > *
+            margin-top: 0
+    .footer-site
+        grid-area: site
+    .footer-social
+        grid-area: social
+    .footer-legals
+        grid-area: legals
+    .footer-logo
+        grid-area: logo
+        .logo img
+            height: auto
+            width: 100%
 
-// Hero
+// Hero: bottom line, block spacing, italic subtitle
 
 .hero
-    padding-bottom: 0
-    + .breadcrumb-container
-        margin-top: var(--block-space-y)
+    border-bottom: var(--border-width) solid var(--color-border)
+    padding-bottom: var(--block-space-y)
     .content
-        h1:has(> span)
-            @include h3
+        .hero-text
+            margin-top: var(--block-space-y)
+        h1
             > span
-                @include h1
-                color: inherit
-                margin-top: $spacing-1
+                font-style: italic
+                font-weight: normal
+            + p
+                margin-top: space(10)
+                @include media-breakpoint-up(desktop)
+                    margin-top: space(15)
 
 // Breadcrumb: bottom line
 
