@@ -2,13 +2,13 @@ theme: osuny
 _merge: deep
 params:
   breadcrumb:
-    position: hero-start
+    position: after-hero
   summary:
     position: hero
   search:
     active: true
   logo:
-    header: "/assets/images/logo.svg"
+    header: "/assets/images/logo-footer.svg"
     footer: "/assets/images/logo-footer.svg"
   home:
     head:
