@@ -19,6 +19,15 @@ items:
   descendants_targets: []
   path: "/pages/expertise"
   file: content/fr/pages/expertise/_index.html
+- title: Projets
+  slug: projets
+  target: "/projets-1/"
+  kind: page
+  new_tab: false
+  children: []
+  descendants_targets: []
+  path: "/projects"
+  file: content/fr/projects/_index.html
 - title: Fichiers
   slug: fichiers
   target: "/fichiers/"
