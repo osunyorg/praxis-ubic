@@ -143,9 +143,6 @@ form input:is([type="email"], [type="password"], [type="search"], [type="tel"], 
 .slider-autoplayer button
     border-color: $control-border-color
 
-.pf-modal .pf-input-wrapper
-    border-bottom-color: $control-border-color
-
 // Header: logo
 
 header#document-header,
@@ -204,53 +201,6 @@ header#document-header
             @include media-breakpoint-up(desktop)
                 padding-right: 0
 
-// Search modal
-
-.pf-modal
-    .pf-modal-header .pf-modal-close
-        align-items: center
-        align-self: flex-start
-        border: var(--border-width) solid transparent
-        display: flex
-        height: calc(1em + #{space(4)} + 2 * var(--border-width))
-        justify-content: center
-        margin: calc(-1 * (#{space(2)} + var(--border-width)))
-        padding: 0
-        width: calc(1em + #{space(4)} + 2 * var(--border-width))
-        &::before
-            line-height: 1
-        transition: border-color $color-duration ease
-        &:hover,
-        &:focus-visible
-            border-color: $control-border-color
-    .pf-input-wrapper
-        transition: border-color $color-duration ease
-        &:hover,
-        &:focus-within
-            border-bottom-color: var(--color-text)
-    .pf-filter-pane .pf-filter-group
-        margin: 0
-    .pf-filter-pane .pf-filter-group .pf-filter-checkbox
-        align-items: center
-        input.pf-checkbox-input
-            margin: 0 $spacing-1 0 0
-    .pf-checkbox-input
-        appearance: none
-        background-color: transparent
-        border: var(--border-width) solid $control-border-color
-        border-radius: 0
-        cursor: pointer
-        flex-shrink: 0
-        height: 1em
-        transition: border-color $color-duration ease
-        width: 1em
-        &:hover
-            border-color: var(--color-text)
-        &:checked
-            background-color: var(--color-text)
-            border-color: var(--color-text)
-            box-shadow: inset 0 0 0 space(0.75) var(--color-background)
-
 // Header: menu
 
 .menu .dropdown-menu
@@ -285,18 +235,6 @@ header#document-header
                 padding-right: var(--grid-gutter)
             > li:first-child
                 border-top: var(--border-width) solid var(--color-border)
-
-.search-button--primary .pf-trigger-btn
-    @include media-breakpoint-down(desktop)
-        justify-content: space-between
-        .pf-trigger-text
-            clip: auto !important
-            clip-path: none !important
-            height: auto !important
-            overflow: visible !important
-            position: static !important
-            white-space: normal !important
-            width: auto !important
 
 // Footer: address and social first, then legals, large logo last
 // Visual reorder only: the HTML order stays logo, address, social, legals
@@ -367,6 +305,10 @@ footer#document-footer
                 padding-right: space(6)
     *:focus-visible
         outline-color: var(--color-background)
+
+// The theme removes the gap after the hero on desktop only
+.hero + .breadcrumb-container
+    margin-top: 0
 
 // Hero: person image overflow
 

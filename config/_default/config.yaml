@@ -5,8 +5,6 @@ params:
     position: after-hero
   summary:
     position: hero
-  search:
-    active: true
   logo:
     header: "/assets/images/logo-footer.svg"
     footer: "/assets/images/logo-footer.svg"
