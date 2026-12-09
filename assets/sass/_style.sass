@@ -184,14 +184,15 @@ header#document-header .dropdown-menu
     .nav-level-2 a:hover
         text-decoration-color: currentColor
 
-// Header: menu links in bold capitals, white focus outline on black (RGAA 10.7)
+// Header: menu links in bold capitals, black focus outline on vermillion (RGAA 10.7)
 
 header#document-header
     *:focus-visible
-        outline-color: var(--color-background)
+        outline-color: var(--color-text)
     .menu .nav-level-1 > li
         > a,
         > span
+            font-size: $header-menu-size
             font-weight: $heading-font-weight
             text-transform: uppercase
             @include media-breakpoint-up(desktop)

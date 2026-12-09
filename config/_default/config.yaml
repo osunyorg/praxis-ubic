@@ -6,7 +6,7 @@ params:
   summary:
     position: hero
   logo:
-    header: "/assets/images/logo-footer.svg"
+    header: "/assets/images/logo.svg"
     footer: "/assets/images/logo-footer.svg"
   home:
     head:
