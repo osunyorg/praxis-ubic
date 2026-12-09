@@ -1,32 +1,33 @@
 theme: osuny
 _merge: deep
 params:
-  menu:
-    primary:
-      level_2:
-        title:
-          active: true
   breadcrumb:
-    position: after-hero
+    position: hero-start
   summary:
     position: hero
   search:
     active: true
   logo:
-    header: ''
-    footer: ''
+    header: "/assets/images/logo.svg"
+    footer: "/assets/images/logo-footer.svg"
   home:
     head:
       title: site
-  components:
-    lightbox:
-      in_hero:
-        disabled: true
-  blocks:
-    pages:
-      alternate:
-        more: false
-  jobs:
+  projects:
     index:
+      layout: list
       options:
-        with_more: false
+        categories: true
+        image: false
+        subtitle: true
+        summary: false
+        year: false
+      taxonomies:
+        display: true
+        layout: inline
+        show_name: false
+    single:
+      meta:
+        options:
+          share: false
+          year: true
