@@ -892,13 +892,64 @@ $category-types: events, exhibitions, jobs, posts, projects, publications // Cus
     @include in-page-with-or-without-sidebar
         +card-titles(page-title, page-subtitle)
 
-.projects--list article.project
-    +card-titles(project-title, project-subtitle)
-    .project-content
+// Projects list: top line, category on the left, title then italic subtitle
+// Visual reorder only: the category link stays after the title in the HTML
+
+=project-list-titles
+    .project-title,
+    .project-subtitle
+        @include h2
+    .project-title a::after
+        content: none
+    .project-subtitle
+        font-style: italic
+        font-weight: normal
+
+.projects--list
+    > li:nth-child(n)
+        border-bottom: 0
+        border-top: var(--border-width) solid var(--color-border)
+        margin: 0
+        padding: space(7) 0 space(9)
+    article.project .project-content
+        +project-list-titles
         @include in-page-with-or-without-sidebar
-            +card-titles(project-title, project-subtitle)
-    .project-meta
-        margin-top: $spacing-2
+            +project-list-titles
+    article.project
+        .project-description
+            display: flex
+            flex-direction: column
+            gap: space(2)
+            @include media-breakpoint-up(desktop)
+                column-gap: var(--grid-gutter)
+                display: grid
+                grid-template-columns: offset(2) minmax(0, 1fr)
+        hgroup
+            align-items: baseline
+            column-gap: space(3)
+            display: flex
+            flex-wrap: wrap
+            @include media-breakpoint-up(desktop)
+                grid-column: 2
+                grid-row: 1
+        .project-title a:is(:hover, :focus-visible)
+            text-decoration: underline
+            text-decoration-thickness: var(--border-width)
+        .project-meta
+            margin: 0
+            order: -1
+            @include media-breakpoint-up(desktop)
+                grid-column: 1
+                grid-row: 1
+        ul.project-categories
+            margin: 0
+            > li > a:any-link
+                border: 0
+                border-bottom: var(--border-width) solid var(--color-border)
+                padding: 0
+                &:hover,
+                &:focus-visible
+                    border-bottom-color: transparent
 
 .block-pages--list .pages article.page
     +card-titles(page-title, page-subtitle)
@@ -907,7 +958,7 @@ $category-types: events, exhibitions, jobs, posts, projects, publications // Cus
 
 // Cards: list spacing
 
-$card-lists: ".categories--list, .events--list, .exhibitions--list, .jobs--list, .journals--list, .laboratories--list, .locations--list, .organizations--list, .pages--list:not(.title-only), .persons--list, .posts--list, .programs--list, .projects--list, .schools--list, .testimonials--list, .block-features--list .features"
+$card-lists: ".categories--list, .events--list, .exhibitions--list, .jobs--list, .journals--list, .laboratories--list, .locations--list, .organizations--list, .pages--list:not(.title-only), .persons--list, .posts--list, .programs--list, .schools--list, .testimonials--list, .block-features--list .features"
 
 =card-list-spacing
     > li:nth-child(n)
@@ -1008,6 +1059,33 @@ body[class*="__section"]:not(.pages__section) .document-content > .container
         li a:hover::after,
         li a:focus-visible::after
             left: pxToRem(10)
+
+// Section taxonomies: inline filters as tags
+// No active state: the theme does not mark the current category
+
+.section-taxonomies-container
+    margin-top: var(--heading-margin-bottom)
+    .taxonomies-list--inline
+        display: flex
+        flex-wrap: wrap
+        gap: space(3)
+        margin-bottom: 0
+        .taxonomy-categories-list
+            display: flex
+            flex-wrap: wrap
+            gap: space(3)
+            > li
+                margin: 0
+                > a:any-link
+                    +category-tag
+                    &,
+                    &:nth-child(n)
+                        padding: calc(#{space(1)} - #{$border-width}) calc(#{space(3)} - #{$border-width})
+                    transition: background-color $menu-link-duration, color $menu-link-duration
+                    &:hover,
+                    &:focus-visible
+                        background-color: var(--color-text)
+                        color: var(--color-background)
 
 // Cards: more
 
