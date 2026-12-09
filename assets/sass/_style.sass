@@ -267,7 +267,7 @@ footer#document-footer
             height: auto
             width: 100%
 
-// Hero: bottom line, block spacing, italic subtitle
+// Hero: bottom line, block spacing, full width title, italic subtitle
 
 .hero
     border-bottom: var(--border-width) solid var(--color-border)
@@ -278,6 +278,8 @@ footer#document-footer
             padding-top: 0
         .hero-text
             margin-top: var(--block-space-y)
+            @include media-breakpoint-up(desktop)
+                width: 100%
         h1
             > span
                 font-style: italic
@@ -353,6 +355,9 @@ body:is(.pages__section, .projects__page, [class*="_categories__term"]) .hero--i
         .content
             figure
                 --illustration-size: calc(#{columns(3)} + var(--grid-gutter))
+    @include media-breakpoint-between(md, desktop)
+        .content
+            figure
                 margin-top: $spacing-5
     .content
         figure
@@ -361,10 +366,18 @@ body:is(.pages__section, .projects__page, [class*="_categories__term"]) .hero--i
                 display: block
             picture.is-svg img
                 +illustration-padded
+
+// Hero: image above the full width title on desktop, as on mobile
+
+.hero--with-image
     @include media-breakpoint-up(desktop)
         .content
+            flex-direction: column
+            figure
+                margin-top: var(--block-space-y)
+                order: -1
             .hero-text
-                width: columns(8)
+                margin-top: $spacing-4
 
 // Hero: publication details
 
