@@ -273,6 +273,9 @@ footer#document-footer
     border-bottom: var(--border-width) solid var(--color-border)
     padding-bottom: var(--block-space-y)
     .content
+        // Theme adds $spacing-5 on desktop: keep only the block spacing from the mockup
+        @include media-breakpoint-up(desktop)
+            padding-top: 0
         .hero-text
             margin-top: var(--block-space-y)
         h1
