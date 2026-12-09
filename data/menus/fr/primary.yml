@@ -10,6 +10,15 @@ items:
   descendants_targets: []
   path: "/pages/a-propos"
   file: content/fr/pages/a-propos/_index.html
+- title: Expertise
+  slug: expertise
+  target: "/expertise/"
+  kind: page
+  new_tab: false
+  children: []
+  descendants_targets: []
+  path: "/pages/expertise"
+  file: content/fr/pages/expertise/_index.html
 - title: Fichiers
   slug: fichiers
   target: "/fichiers/"
