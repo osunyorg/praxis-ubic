@@ -328,6 +328,13 @@ footer#document-footer
                 @include media-breakpoint-up(desktop)
                     margin-top: space(15)
 
+// Hero: project titles between h1 and h2 size, for long titles
+
+.projects__page .hero .content h1
+    font-size: $project-hero-title-size
+    @include media-breakpoint-up(desktop)
+        font-size: $project-hero-title-size-desktop
+
 // Breadcrumb: bottom line
 
 .breadcrumb-container::after
