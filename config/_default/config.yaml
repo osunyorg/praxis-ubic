@@ -11,6 +11,13 @@ params:
   home:
     head:
       title: site
+  # Backlinks: on a person or an organization, the projects, posts, pages and events that mention them
+  organizations:
+    single:
+      backlinks: true
+  persons:
+    single:
+      backlinks: true
   projects:
     index:
       layout: list
