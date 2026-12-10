@@ -49,27 +49,9 @@
         @include h4
     .#{$subtitle}
         @include h3
-        @include icon(arrow-right-line, after, true)
         color: var(--color-text)
-        &::after
-            left: 0
-            position: relative
-            transition: left $arrow-duration $arrow-ease-transition
-    .#{$title} a:any-link::after
-        display: inline
-        left: 0
-        position: relative
-        transition: left $arrow-duration $arrow-ease-transition
-    &:has(.#{$title} a:hover, .#{$title} a:focus-visible)
-        .#{$title} a:any-link::after,
-        .#{$subtitle}::after
-            left: pxToRem(10)
-    hgroup:has(.#{$subtitle}) .#{$title} a::after
-        content: none
     .#{$title}:not(hgroup .#{$title})
         @include h3
-        a
-            @include icon(arrow-right-line, after, true)
 
 // Mixins: categories
 
@@ -80,7 +62,6 @@
     display: inline-block
     padding: calc(#{space(1)} - #{$border-width}) calc(#{space(1.5)} - #{$border-width})
     text-decoration: none
-    transition: border-color $menu-link-duration
     @include media-breakpoint-up(desktop)
         padding: calc(#{space(1)} - #{$border-width}) calc(#{space(2)} - #{$border-width})
     &:hover,
@@ -387,18 +368,6 @@ body:is(.pages__section, .projects__page, [class*="_categories__term"]) .hero--i
     @include lead-hero
     h1
         margin-bottom: $spacing-3
-
-// Persons: name arrow
-
-article.person :is(.person-name, .name):has(a)
-    @include icon(arrow-right-line, after, true)
-    &::after
-        left: 0
-        position: relative
-        transition: left $arrow-duration $arrow-ease-transition
-
-article.person:has(a:hover, a:focus-visible) :is(.person-name, .name)::after
-    left: pxToRem(10)
 
 // Blocks: persons avatar
 
@@ -921,18 +890,6 @@ $category-types: events, exhibitions, jobs, posts, projects, publications // Cus
     @include in-page-with-or-without-sidebar
         +card-titles(page-title, page-subtitle)
 
-// Cards: title on a vermillion background on hover and focus, as in the mockup
-// The title link covers the whole card: hovering the card highlights the title
-// Black on vermillion, contrast 7.2:1 (RGAA 3.2)
-
-ul.list > li > article [class$="-title"] > a
-    -webkit-box-decoration-break: clone
-    box-decoration-break: clone
-    transition: background-color $menu-link-duration
-    &:is(:hover, :focus-visible)
-        background-color: var(--color-background-alt)
-        color: var(--color-text)
-
 // Projects list: top line, title then italic subtitle, year and category tags below
 
 =project-list-titles
@@ -1060,11 +1017,6 @@ body[class*="__section"]:not(.pages__section) .document-content > .container
                     &,
                     &:nth-child(n)
                         padding: calc(#{space(1)} - #{$border-width}) calc(#{space(3)} - #{$border-width})
-                    transition: background-color $menu-link-duration, color $menu-link-duration
-                    &:hover,
-                    &:focus-visible
-                        background-color: var(--color-text)
-                        color: var(--color-background)
 
 // Cards: more
 
@@ -1173,16 +1125,16 @@ $navigation-arrow-shift: pxToRem(10) // Custom
                 text-align: left
                 &::after
                     content: none
+                // Inline link and shrink-wrapped label: the hover background follows the text
                 a
                     @include lead
                     color: var(--color-background)
+                    display: inline
                     padding: 0
-                    &:is(:hover, :focus-visible)
-                        text-decoration: underline
-                        text-decoration-thickness: var(--border-width)
                     span
                         @include h5
                         color: var(--color-background)
+                        display: table
                         margin-bottom: space(9)
                         &::after
                             content: none
@@ -1206,16 +1158,9 @@ body.projects__page:not(.full-width) main .block-siblings-navigation .block-cont
 .publications .publication
     padding-bottom: calc(var(--grid-gutter) / 2)
     padding-top: calc(var(--grid-gutter) / 2)
+    // No arrow: links are highlighted with a background instead
     &::after
         content: none
-    .publication-title
-        @include icon(arrow-right-line, after, true)
-        &::after
-            left: 0
-            position: relative
-            transition: left $arrow-duration $arrow-ease-transition
-    &:has(.publication-title a:hover, .publication-title a:focus-visible) .publication-title::after
-        left: pxToRem(10)
     .publication-meta
         margin-top: space(4)
     @include media-breakpoint-up(desktop)
@@ -1254,3 +1199,30 @@ ul[class$="-categories"]:not(.taxonomy-categories ul),
             > li.taxonomies:nth-child(n)
                 border-bottom: 0
                 padding: 0
+
+// Links: vermillion background on hover and focus, instant, as in the mockup
+// Black on vermillion, contrast 7.2:1 (RGAA 3.2). Not in the header and hero, already vermillion
+// Not on buttons and image links. Card title links cover the card: hovering the card highlights the title
+
+$link-highlight: ":is(main, footer#document-footer) a:any-link:not(.btn):not(.hero a):not(:has(img, picture, svg))"
+
+#{$link-highlight}
+    -webkit-box-decoration-break: clone
+    box-decoration-break: clone
+    transition: none
+    &:is(:hover, :focus-visible)
+        &, *
+            background-color: var(--color-background-alt)
+            color: var(--color-text)
+            text-decoration: none
+
+// Card titles: inline link, so the background follows the text lines
+
+// Specificity above the theme rule ".project .project-content .project-title a"
+ul.list > li > article[class] [class$="-title"] > a:any-link
+    display: inline
+
+// Block titles: no arrow, the background shows the link
+
+.block .top .block-title a::after
+    content: none
