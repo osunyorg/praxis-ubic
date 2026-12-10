@@ -1080,8 +1080,9 @@ $navigation-arrow-shift: pxToRem(10) // Custom
         ul .next:has(a:hover, a:focus-visible) span::after
             transform: translateX($navigation-arrow-shift)
 
-// Navigation: projects, next project only, on a full width black band
-// The previous link is hidden as in the mockup; the theme has no "Voir le projet" button
+// Navigation: projects, previous and next on a full width black band
+// Previous on the left, next on the right; stacked on mobile, in the HTML order
+// The theme has no "Voir le projet" button
 
 .projects__page .block-siblings-navigation
     background: var(--color-text)
@@ -1090,36 +1091,65 @@ $navigation-arrow-shift: pxToRem(10) // Custom
     color: var(--color-background)
     margin-bottom: 0 // Last element before the footer, no white gap
     margin-top: var(--block-space-y)
-    padding-bottom: var(--block-space-y)
-    padding-top: var(--block-space-y)
-    *:focus-visible
-        outline-color: var(--color-background)
+    // The sidebar table of contents spans the whole content height: the band stays above it
+    position: relative
+    z-index: $zindex-toc + 1
     .siblings-navigation
         border-top: 0
         ul
-            display: block
+            display: flex
+            flex-direction: column
+            gap: 0
+            margin: 0
             padding-top: 0
-            .previous
-                display: none
+            @include media-breakpoint-up(desktop)
+                flex-direction: row
+            .previous,
             .next
                 border-bottom: 0
                 display: block
+                flex: 1
                 text-align: left
+                &::before,
                 &::after
                     content: none
-                // Inline link and shrink-wrapped label: the hover background follows the text
+                // The link fills the whole half of the band, up to the screen edge:
+                // the vertical spacing is inside the link, the shadow extends it sideways
                 a
                     @include lead
+                    clip-path: inset(0 -100vmax)
                     color: var(--color-background)
-                    display: inline
-                    padding: 0
+                    display: block
+                    height: 100%
+                    padding: var(--block-space-y) 0
+                    &:is(:hover, :focus-visible)
+                        box-shadow: 0 0 0 100vmax var(--color-background-alt)
+                    // Focus outline inside the link, black on vermillion (RGAA 10.7 and 3.3)
+                    &:focus-visible
+                        outline-color: var(--color-text)
+                        outline-offset: calc(#{space(1)} * -1)
                     span
                         @include h5
                         color: var(--color-background)
-                        display: table
+                        display: block
                         margin-bottom: space(9)
+                        &::before,
                         &::after
                             content: none
+            // Desktop: each half extends only towards its own screen edge, they meet in the middle
+            @include media-breakpoint-up(desktop)
+                .previous a
+                    clip-path: inset(0 0 0 -100vmax)
+                    padding-right: calc(var(--grid-gutter) / 2)
+                .next a
+                    clip-path: inset(0 -100vmax 0 0)
+                    padding-left: calc(var(--grid-gutter) / 2)
+                    text-align: right
+                // First or last project: a single link, extended to both screen edges
+                li:only-child a
+                    clip-path: inset(0 -100vmax)
+                    padding-left: 0
+                    padding-right: 0
 
 // The theme shifts blocks next to the sidebar: the band starts at the left edge
 body.projects__page:not(.full-width) main .block-siblings-navigation .block-content
