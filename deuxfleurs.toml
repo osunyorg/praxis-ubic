@@ -18,3 +18,7 @@ Cache-Control = "max-age=31536000, no-transform, public"
 from = "/personnes/index.html"
 to = "/communaute/"
 
+[[redirects]]
+from = "/personnes/equipe-editoriale/index.html"
+to = "/communaute/equipe-editoriale/"
+
