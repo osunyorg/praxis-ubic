@@ -38,11 +38,9 @@ $h4-line-height: 120%
 $h5-size: pxToRem(24)
 $h5-size-desktop: pxToRem(28)
 $h5-line-height: 120%
-$h5-text-transform: uppercase // Block titles in capitals, as in the mockup
 
 $h6-size: pxToRem(20)
 $h6-size-desktop: pxToRem(22)
-$h6-line-height: 130%
 $h6-text-transform: none
 
 // Custom: project hero title, between h1 and h2, for long titles
@@ -102,11 +100,8 @@ $rich-text-vertical-space-before: 0.6em
 // Header: black on vermillion, sticky and dropdowns included (contrast 7.2:1, RGAA 3.2)
 // No bottom line: the header blends into the hero
 $header-logo-height: 36px
-$header-background: var(--color-background-alt)
-$header-color: var(--color-text)
 $header-hover-color: var(--color-text)
 $header-sticky-background: var(--color-background-alt)
-$header-dropdown-full: true
 $header-border-bottom-width: 0px // Unit kept: the theme uses it in calc()
 // Custom: menu font size from the mockup
 $header-menu-size: pxToRem(18)
@@ -114,8 +109,9 @@ $header-menu-size: pxToRem(18)
 $breadcrumb-color: var(--color-background)
 $breadcrumb-color-active: var(--color-background)
 $breadcrumb-icon-color: var(--color-background)
-$hero-height: 0 // Kept from Praxis, to check
-$hero-height-desktop: 0 // Kept from Praxis, to check
+// Hero: no minimum height, it fits its content
+$hero-height: 0
+$hero-height-desktop: 0
 $footer-background-color: var(--color-text)
 $footer-color: var(--color-background)
 $footer-icons-enabled: false // Mockup: social links as text, no icon
@@ -127,11 +123,9 @@ $btn-font-weight: 500
 $btn-line-height: $meta-line-height
 $btn-color: var(--color-background)
 $btn-background: var(--color-text)
-$btn-hover-color: var(--color-text)
 $btn-hover-background: var(--color-background-alt)
 $btn-border-width: 2px
 $btn-border: $btn-border-width solid var(--color-text)
-$btn-hover-border: $btn-border
 $btn-border-radius: 0
 $btn-padding: calc(#{space(3)} - #{$btn-border-width}) calc(#{space(5)} - #{$btn-border-width})
 $btn-padding-desktop: calc(#{space(4)} - #{$btn-border-width}) calc(#{space(8)} - #{$btn-border-width})
@@ -149,7 +143,7 @@ $heading-margin-bottom-with-sidebar: space(16)
 $block-testimonials-color: var(--color-text)
 $block-testimonials-xl-line-height: 100%
 
-// Blocks: kept from Praxis, to check against the mockup blocks
+// Blocks: call to action, black button on the vermillion background
 
 $block-call-to-action-button-hover-background: transparent
 $block-call-to-action-button-hover-border: var(--border-width) solid var(--color-text)
@@ -161,28 +155,17 @@ $block-call-to-action-accent-button-color: var(--color-background)
 $block-call-to-action-accent-button-hover-background: transparent
 $block-call-to-action-accent-button-hover-border: var(--border-width) solid var(--color-text)
 $block-call-to-action-accent-button-hover-color: var(--color-text)
-$block-timeline-horizontal-background: transparent
-$block-timeline-bullet-width: pxToRem(8)
+
+// Tables, persons and organizations
+
 $table-head-font-size: $h6-size
 $table-head-font-size-desktop: $h6-size-desktop
-$block-video-background: transparent
-$block-links-card-background: transparent
-$block-links-card-hover-background: transparent
-$block-links-card-hover-color: var(--color-text)
-$block-links-png-hover-filter: none
 $avatar-border-radius: 0
 $organization-background-color: transparent
 
-// Legacy (Praxis): custom variables still used by _style.sass, to remove in step 5
+// Custom variables, used in _style.sass
 
-$font-weight-medium: 500
-$control-border-color: var(--color-border)
-$btn-line-height-desktop: $meta-line-height
-$quote-size-short: pxToRem(38)
+$font-weight-medium: 500 // Table head
+$quote-size-short: pxToRem(38) // Short quotes on mobile
 $quote-line-height-short: 100%
 $rich-text-vertical-space-before-heading: 1.25em
-$video-overlay-background: color-mix(in srgb, var(--color-background) 85%, transparent)
-$video-overlay-blur: pxToRem(4)
-$video-cover-filter: grayscale(1)
-$illustration-size: 384
-$illustration-padding: 2
