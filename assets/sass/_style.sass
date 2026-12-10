@@ -474,6 +474,38 @@ body:is(.pages__section, .projects__page, [class*="_categories__term"]) .hero--i
         .avatar
             width: columns(3)
 
+// Blocks: testimonials on the alt background, full width band
+// HTML class "block-class-alt_background" set on the block in the Osuny admin
+// Black on vermillion, contrast 7.2:1 (RGAA 3.2)
+
+$testimonials-alt: ".block-testimonials.block-class-alt_background"
+
+#{$testimonials-alt}
+    background: var(--color-background-alt)
+    box-shadow: 0 0 0 100vmax var(--color-background-alt)
+    clip-path: inset(0 -100vmax)
+    color: var(--color-text)
+    padding-bottom: var(--block-space-y)
+    padding-top: var(--block-space-y)
+    // Vermillion focus outline would be invisible here (RGAA 10.7)
+    *:focus-visible
+        outline-color: var(--color-text)
+
+// Links: inverted highlight, black background and vermillion text (RGAA 10.7)
+// Specificity above the global link highlight at the end of this file
+#{":is(main, footer#document-footer)"} #{$testimonials-alt} a:any-link:not(.btn):not(:has(img, picture, svg))
+    &:is(:hover, :focus-visible)
+        &, *
+            background-color: var(--color-text)
+            color: var(--color-background-alt)
+
+// First or last block: no white gap, on all screen sizes
+main .document-content > .blocks
+    #{$testimonials-alt}:first-child
+        margin-top: 0
+    #{$testimonials-alt}:last-child
+        margin-bottom: 0
+
 // Slider
 
 .slider
