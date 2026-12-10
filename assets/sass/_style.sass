@@ -218,8 +218,8 @@ header#document-header
             > li:first-child
                 border-top: var(--border-width) solid var(--color-border)
 
-// Footer: large logo first, then address and social, then legals
-// Same order as the HTML (RGAA 10.3)
+// Footer: large logo first, then address and social on the left, legals and credit on the right
+// Stacked on mobile. Same order as the HTML (RGAA 10.3)
 
 footer#document-footer
     column-gap: var(--grid-gutter)
@@ -227,21 +227,49 @@ footer#document-footer
     grid-template-areas: "logo" "site" "social" "legals"
     grid-template-columns: minmax(0, 1fr)
     padding: var(--block-space-y) grid-external-space()
-    row-gap: $heading-margin-bottom
+    row-gap: 0
     @include media-breakpoint-up(desktop)
-        grid-template-areas: "logo logo" "site social" "legals legals"
-        grid-template-columns: minmax(0, 1fr) auto
-        row-gap: $heading-margin-bottom-desktop
+        grid-template-areas: "logo logo" "site legals" "social legals"
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr)
+        // The last row takes the extra height of the right column: social links stay under the address
+        grid-template-rows: auto auto 1fr
     .container
         display: contents
         > *
             margin-top: 0
+    // Mockup: 8px between links, 6px on mobile
+    ul li + li
+        margin-top: space(1.5)
+        @include media-breakpoint-up(desktop)
+            margin-top: space(2)
+    .footer-logo
+        margin-bottom: $heading-margin-bottom
+        @include media-breakpoint-up(desktop)
+            margin-bottom: $heading-margin-bottom-desktop
+    // Social links in the address text style. The theme aligns both right on desktop
+    .footer-site,
+    .footer-social
+        @include small
+        text-align: left
     .footer-site
         grid-area: site
-    .footer-social
+    // Social links right under the address
+    .container > .footer-social
         grid-area: social
-    .footer-legals
+        margin-top: space(1)
+    // Legals on top, credit at the bottom of the column
+    .container > .footer-legals
+        display: flex
+        flex-direction: column
+        gap: $heading-margin-bottom
         grid-area: legals
+        justify-content: space-between
+        margin-top: $heading-margin-bottom
+        @include media-breakpoint-up(desktop)
+            margin-top: 0
+            text-align: right
+        .footer-credit
+            margin-top: 0
     .footer-logo
         grid-area: logo
         .logo img
@@ -1254,6 +1282,13 @@ $link-highlight: ":is(main, footer#document-footer) a:any-link:not(.btn):not(.he
     -webkit-box-decoration-break: clone
     box-decoration-break: clone
     transition: none
+
+// Inline links: the background fills the line height, no white gap between wrapped lines
+// Zero specificity, so block links keep their own padding
+#{":where(#{$link-highlight})"}
+    padding-block: calc((1lh - 1em) / 2)
+
+#{$link-highlight}
     &:is(:hover, :focus-visible)
         &, *
             background-color: var(--color-background-alt)
@@ -1262,8 +1297,9 @@ $link-highlight: ":is(main, footer#document-footer) a:any-link:not(.btn):not(.he
 
 // Card titles: inline link, so the background follows the text lines
 
-// Specificity above the theme rule ".project .project-content .project-title a"
-ul.list > li > article[class] [class$="-title"] > a:any-link
+// Specificity above the theme rules ".project .project-content .project-title a" and ".organization-title a"
+// The stretched link (a::before) still covers the whole card
+ul:is(.list, .organizations) > li > article[class] [class$="-title"] > a:any-link
     display: inline
 
 // Block titles: no arrow, the background shows the link

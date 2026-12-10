@@ -1,4 +1,4 @@
 # Overrides of the theme strings (themes/osuny/i18n/fr.yml), key by key
 commons:
   # Footer credit from the mockup; new window links keep their warning in the title (RGAA 13.2)
-  credit: Sauf mention contraire, les contenus sont mis sous <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr" title="Licence Creative Commons BY SA - lien externe" target="_blank" rel="noreferrer">Licence Creative Commons BY SA</a><br>Un site éco-conçu par Designer·s et Développeur·euse·s avec <a href="https://www.osuny.org/" title="Osuny - lien externe" target="_blank" rel="noreferrer">Osuny</a>
+  credit: Un site éco-conçu avec <a href="https://www.osuny.org/" title="Osuny - lien externe" target="_blank" rel="noreferrer">Osuny</a>
