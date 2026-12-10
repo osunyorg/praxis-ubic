@@ -237,18 +237,18 @@ header#document-header
             > li:first-child
                 border-top: var(--border-width) solid var(--color-border)
 
-// Footer: address and social first, then legals, large logo last
-// Visual reorder only: the HTML order stays logo, address, social, legals
+// Footer: large logo first, then address and social, then legals
+// Same order as the HTML (RGAA 10.3)
 
 footer#document-footer
     column-gap: var(--grid-gutter)
     display: grid
-    grid-template-areas: "site" "social" "legals" "logo"
+    grid-template-areas: "logo" "site" "social" "legals"
     grid-template-columns: minmax(0, 1fr)
     padding: var(--block-space-y) grid-external-space()
     row-gap: $heading-margin-bottom
     @include media-breakpoint-up(desktop)
-        grid-template-areas: "site social" "legals legals" "logo logo"
+        grid-template-areas: "logo logo" "site social" "legals legals"
         grid-template-columns: minmax(0, 1fr) auto
         row-gap: $heading-margin-bottom-desktop
     .container
@@ -267,10 +267,9 @@ footer#document-footer
             height: auto
             width: 100%
 
-// Hero: bottom line, block spacing, full width title, italic subtitle
+// Hero: no bottom line as in the mockup, block spacing, full width title, italic subtitle
 
 .hero
-    border-bottom: var(--border-width) solid var(--color-border)
     padding-bottom: var(--block-space-y)
     .content
         // Theme adds $spacing-5 on desktop: keep only the block spacing from the mockup
@@ -286,6 +285,7 @@ footer#document-footer
                 font-weight: normal
             + p
                 margin-top: space(10)
+                max-width: $hero-lead-max-width
                 @include media-breakpoint-up(desktop)
                     margin-top: space(15)
 
@@ -577,6 +577,41 @@ article.person:has(a:hover, a:focus-visible) :is(.person-name, .name)::after
         @include h4
     figure.media:has(picture.is-svg)
         +small-card-illustration
+
+// Blocks: features list, full width black band, white line above each feature
+// Layout "list" to choose in the Osuny admin
+
+.block-features--list
+    background: var(--color-text)
+    box-shadow: 0 0 0 100vmax var(--color-text)
+    clip-path: inset(0 -100vmax)
+    color: var(--color-background)
+    padding-bottom: var(--block-space-y)
+    padding-top: var(--block-space-y)
+    *:focus-visible
+        outline-color: var(--color-background)
+    .features .feature:nth-child(n)
+        border-bottom: 0
+        border-top: var(--border-width) solid var(--color-background)
+        margin: 0
+        padding: space(7) 0 space(9)
+        .feature-content
+            align-items: start
+        .name
+            @include h2
+        .feature-description p
+            @include body-text
+    @include in-page-without-sidebar
+        .features .feature .feature-content .feature-description
+            width: columns(4)
+
+// As the theme does for backgrounded blocks: no gap at the start or end of the page, on all sizes
+
+main .document-content > .blocks
+    .block-features--list:first-child
+        margin-top: 0
+    .block-features--list:last-child
+        margin-bottom: 0
 
 // Blocks: key figures
 
@@ -884,8 +919,7 @@ $category-types: events, exhibitions, jobs, posts, projects, publications // Cus
     @include in-page-with-or-without-sidebar
         +card-titles(page-title, page-subtitle)
 
-// Projects list: top line, category on the left, title then italic subtitle
-// Visual reorder only: the category link stays after the title in the HTML
+// Projects list: top line, title then italic subtitle, year and category tags below
 
 =project-list-titles
     .project-title,
@@ -911,37 +945,22 @@ $category-types: events, exhibitions, jobs, posts, projects, publications // Cus
         .project-description
             display: flex
             flex-direction: column
-            gap: space(2)
-            @include media-breakpoint-up(desktop)
-                column-gap: var(--grid-gutter)
-                display: grid
-                grid-template-columns: offset(2) minmax(0, 1fr)
+            gap: space(4)
         hgroup
             align-items: baseline
-            column-gap: space(3)
+            column-gap: space(3.5)
             display: flex
             flex-wrap: wrap
-            @include media-breakpoint-up(desktop)
-                grid-column: 2
-                grid-row: 1
+        .project-summary:empty
+            display: none
         .project-title a:is(:hover, :focus-visible)
             text-decoration: underline
             text-decoration-thickness: var(--border-width)
         .project-meta
+            column-gap: space(6)
             margin: 0
-            order: -1
-            @include media-breakpoint-up(desktop)
-                grid-column: 1
-                grid-row: 1
         ul.project-categories
             margin: 0
-            > li > a:any-link
-                border: 0
-                border-bottom: var(--border-width) solid var(--color-border)
-                padding: 0
-                &:hover,
-                &:focus-visible
-                    border-bottom-color: transparent
 
 .block-pages--list .pages article.page
     +card-titles(page-title, page-subtitle)
@@ -1116,6 +1135,52 @@ $navigation-arrow-shift: pxToRem(10) // Custom
         ul .next:has(a:hover, a:focus-visible) span::after
             transform: translateX($navigation-arrow-shift)
 
+// Navigation: projects, next project only, on a full width black band
+// The previous link is hidden as in the mockup; the theme has no "Voir le projet" button
+
+.projects__page .block-siblings-navigation
+    background: var(--color-text)
+    box-shadow: 0 0 0 100vmax var(--color-text)
+    clip-path: inset(0 -100vmax)
+    color: var(--color-background)
+    margin-bottom: 0 // Last element before the footer, no white gap
+    margin-top: var(--block-space-y)
+    padding-bottom: var(--block-space-y)
+    padding-top: var(--block-space-y)
+    *:focus-visible
+        outline-color: var(--color-background)
+    .siblings-navigation
+        border-top: 0
+        ul
+            display: block
+            padding-top: 0
+            .previous
+                display: none
+            .next
+                border-bottom: 0
+                display: block
+                text-align: left
+                &::after
+                    content: none
+                a
+                    @include lead
+                    color: var(--color-background)
+                    padding: 0
+                    &:is(:hover, :focus-visible)
+                        text-decoration: underline
+                        text-decoration-thickness: var(--border-width)
+                    span
+                        @include h5
+                        color: var(--color-background)
+                        margin-bottom: space(9)
+                        &::after
+                            content: none
+
+// The theme shifts blocks next to the sidebar: the band starts at the left edge
+body.projects__page:not(.full-width) main .block-siblings-navigation .block-content
+    @include media-breakpoint-up(desktop)
+        padding-left: 0
+
 // Publications: statistics
 
 .publications-statistics
@@ -1166,3 +1231,15 @@ ul[class$="-categories"]:not(.taxonomy-categories ul),
     @include in-page-with-sidebar
         &.content-meta
             +meta-table-rows
+            // Mockup: a line under every row, the last one included
+            &, .taxonomies > ul
+                > li:nth-child(n)
+                    border-bottom: var(--border-width) solid var(--color-border)
+                    border-top: 0
+                    padding-bottom: $spacing-2
+                    padding-top: $spacing-2
+                > li:first-child
+                    padding-top: 0
+            > li.taxonomies:nth-child(n)
+                border-bottom: 0
+                padding: 0

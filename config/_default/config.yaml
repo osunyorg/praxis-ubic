@@ -11,6 +11,9 @@ params:
   home:
     head:
       title: site
+  # Mockup has no table of contents; menu and sitemap remain (RGAA 12.1)
+  toc:
+    disabled: true
   projects:
     index:
       layout: list
