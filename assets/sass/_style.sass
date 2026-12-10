@@ -302,9 +302,11 @@ footer#document-footer
     background: var(--color-text)
     box-shadow: 0 0 0 100vmax var(--color-text)
     clip-path: inset(0 -100vmax)
+    // Mockup: 24px above and below the items
     .breadcrumb
         height: auto
-        min-height: space(14)
+        padding-bottom: space(6)
+        padding-top: space(6)
         li:not(:first-child)
             padding-left: space(6)
             &::before
@@ -919,6 +921,18 @@ $category-types: events, exhibitions, jobs, posts, projects, publications // Cus
     @include in-page-with-or-without-sidebar
         +card-titles(page-title, page-subtitle)
 
+// Cards: title on a vermillion background on hover and focus, as in the mockup
+// The title link covers the whole card: hovering the card highlights the title
+// Black on vermillion, contrast 7.2:1 (RGAA 3.2)
+
+ul.list > li > article [class$="-title"] > a
+    -webkit-box-decoration-break: clone
+    box-decoration-break: clone
+    transition: background-color $menu-link-duration
+    &:is(:hover, :focus-visible)
+        background-color: var(--color-background-alt)
+        color: var(--color-text)
+
 // Projects list: top line, title then italic subtitle, year and category tags below
 
 =project-list-titles
@@ -953,9 +967,6 @@ $category-types: events, exhibitions, jobs, posts, projects, publications // Cus
             flex-wrap: wrap
         .project-summary:empty
             display: none
-        .project-title a:is(:hover, :focus-visible)
-            text-decoration: underline
-            text-decoration-thickness: var(--border-width)
         .project-meta
             column-gap: space(6)
             margin: 0
