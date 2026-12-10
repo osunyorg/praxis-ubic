@@ -412,38 +412,20 @@ body:is(.pages__section, .projects__page, [class*="_categories__term"]) .hero--i
     html:has(.toc)
         scroll-behavior: smooth
 
-// Table of contents: item line
-
-.toc-container .toc-content
-    @include in-page-with-sidebar
-        margin-left: var(--grid-gutter-negative)
-        padding-left: var(--grid-gutter)
+// Table of contents: vermillion highlight on hover, focus and active item, as the links
+// The active item also has aria-current from the theme script (RGAA 3.1)
 
 .toc ol li
     margin-top: 0
     padding-top: 1rem
-    a,
-    a:hover
-        text-decoration: none
     a
-        position: relative
-        &::after
-            background-color: transparent
-            bottom: 0
-            content: ""
-            left: calc(var(--grid-gutter) / -2)
-            position: absolute
-            top: 0
-            transition: background-color $color-duration ease
-            width: var(--border-width)
-        &.active::after
-            background-color: var(--color-text)
-    &:hover:not(:has(li:hover)) > a::after,
-    > a:focus-visible::after
-        background-color: $control-border-color
-
-.toc:has(li:hover, a:focus-visible) a.active::after
-    background-color: transparent
+        -webkit-box-decoration-break: clone
+        box-decoration-break: clone
+        text-decoration: none
+        transition: none
+        &:is(:hover, :focus-visible, .active)
+            background-color: var(--color-background-alt)
+            color: var(--color-text)
 
 // Buttons
 
